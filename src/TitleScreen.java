@@ -6,11 +6,10 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.JPanel;
 
-
 /**
  * Creates the title screen for the Sudoku game.
  * Displays a purple background, a title bar,
- * the game title, and a Play button.
+ * the game title, and a Play button, the Settings button and the Exit Button
  *
  * @author Rain Brown
  */
@@ -19,7 +18,7 @@ public class TitleScreen extends JPanel {
 
     /**
      * Paints all the visual elements of the title screen.
-     * Draws the background, title bar, Play button,
+     * Draws the background, title bar, Play button, Exit Button and Settings Button
      * and centers the text within their respective areas.
      *
      * @param g the Graphics object used to draw components
@@ -63,7 +62,7 @@ public class TitleScreen extends JPanel {
                 buttonWidth, buttonHeight,
                 20, 20);
 
-        // black border around text
+        // code for black border around text (just copy and paste this since its the same)
         g2.setColor(Color.BLACK);
         g2.drawRoundRect(buttonX, buttonY,
                 buttonWidth, buttonHeight,
@@ -85,11 +84,58 @@ public class TitleScreen extends JPanel {
         g2.drawString(playText, playX, playY);
         String title = "SuDoKu";
         g2.setColor(Color.BLACK);
-        g2.setFont(new Font("Century Gothic", Font.PLAIN, 60));FontMetrics titleFM = g2.getFontMetrics();
+        g2.setFont(new Font("Century Gothic", Font.PLAIN, 60));
+        FontMetrics titleFM = g2.getFontMetrics();
 
-        int titleX =
-                (getWidth() - titleFM.stringWidth(title)) / 2;
+        int titleX = (getWidth() - titleFM.stringWidth(title)) / 2;
         int titleY = 250;
         g2.drawString(title, titleX, titleY);
+
+        //settings button
+        String SettingsText = "Settings";
+        int settingsWidth = 300;
+        int settingsHeight = 70;
+        int settingsX = (getWidth() - settingsWidth) / 2;
+        int settingsY = 500;  
+
+        g2.setColor(playButton);
+
+        g2.fillRoundRect(settingsX, settingsY,
+                settingsWidth, settingsHeight,
+                20, 20);
+        g2.setColor(Color.BLACK);
+        g2.drawRoundRect(
+                settingsX, settingsY,
+                settingsWidth, settingsHeight,
+                20,20);
+
+        g2.setFont(new Font("Century Gothic", Font.PLAIN, 30));
+        FontMetrics settingsFM = g2.getFontMetrics();
+        int settingsTextX = settingsX +
+                (settingsWidth - settingsFM.stringWidth(SettingsText)) / 2;
+        int settingsTextY = settingsY +
+                ((settingsHeight - settingsFM.getHeight()) / 2)
+                + settingsFM.getAscent();
+        g2.drawString(SettingsText, settingsTextX, settingsTextY);
+
+        //exit button
+        String exitText = "EXIT";
+        int exitWidth = 300;
+        int exitHeight = 70;
+        int exitX = (getWidth() - exitWidth) / 2;
+        int exitY = 600;
+        g2.setColor(playButton);
+        g2.fillRoundRect(exitX, exitY, exitWidth, exitHeight, 20, 20);
+
+        g2.setColor(Color.BLACK);
+        g2.drawRoundRect(exitX, exitY, exitWidth, exitHeight, 20, 20);
+        g2.setFont(new Font("Century Gothic", Font.PLAIN, 30));
+        FontMetrics exitFM = g2.getFontMetrics();
+        int exitTextX = exitX + (exitWidth - exitFM.stringWidth(exitText)) / 2;
+        int exitTextY = exitY + ((exitHeight - exitFM.getHeight())/ 2) + exitFM.getAscent();
+        g2.drawString(exitText, exitTextX, exitTextY);
+
+
     }
 }
+
