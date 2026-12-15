@@ -5,6 +5,8 @@
 This Sudoku game is my portion of the group project. Unfortunately, I have had problems trying to figure out where my members are, and I have tried reaching out to them through messeges but non have replied to me. We were originally working in a group repository, but I was the only one there and the repo has been empty for two weeks straight so instead I made my own. 
 
 ## How to play
+Clone the Repo into Java JDK 21
+
 1. Start the game and choose a difficulty: Easy, Medium, or Hard.
  2. Select an empty cell on the board and enter your answers.
   3. You play by listing each number from 1–9 and find where the board is missing it.
